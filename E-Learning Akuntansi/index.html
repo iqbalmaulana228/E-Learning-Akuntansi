@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AkuntansiPro — Belajar Akuntansi dari Nol Hingga Expert</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ========== SIDEBAR ========== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <span class="logo-icon">Σ</span>
+      <div>
+        <div class="logo-title">AkuntansiPro</div>
+        <div class="logo-sub">Portal Belajar</div>
+      </div>
+    </div>
+    <button class="sidebar-close" id="sidebarClose">✕</button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Menu Utama</div>
+    <a href="#" class="nav-item active" data-page="home">
+      <span class="nav-icon">⌂</span> Beranda
+    </a>
+    <a href="#" class="nav-item" data-page="roadmap">
+      <span class="nav-icon">◈</span> Peta Belajar
+    </a>
+
+    <div class="nav-section-label">Materi Level</div>
+    <a href="#" class="nav-item" data-page="level0">
+      <span class="nav-badge level0-badge">0</span> Pra-Akuntansi
+    </a>
+    <a href="#" class="nav-item" data-page="level1">
+      <span class="nav-badge level1-badge">1</span> Konsep Dasar
+    </a>
+    <a href="#" class="nav-item" data-page="level2">
+      <span class="nav-badge level2-badge">2</span> Operasional
+    </a>
+    <a href="#" class="nav-item" data-page="level3">
+      <span class="nav-badge level3-badge">3</span> Siklus Akuntansi
+    </a>
+    <a href="#" class="nav-item" data-page="level4">
+      <span class="nav-badge level4-badge">4</span> Laporan Keuangan
+    </a>
+    <a href="#" class="nav-item" data-page="level5">
+      <span class="nav-badge level5-badge">5</span> Analisis & Lanjut
+    </a>
+    <a href="#" class="nav-item" data-page="level6">
+      <span class="nav-badge level6-badge">6</span> Expert Level
+    </a>
+
+    <div class="nav-section-label">Evaluasi</div>
+    <a href="#" class="nav-item" data-page="quiz">
+      <span class="nav-icon">✎</span> Quiz & Ujian
+    </a>
+    <a href="#" class="nav-item" data-page="progress">
+      <span class="nav-icon">◎</span> Progres Saya
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="progress-global">
+      <div class="progress-label">
+        <span>Progres Total</span>
+        <span id="globalProgressPct">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="globalProgressBar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ========== OVERLAY ========== -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="main-content">
+
+  <!-- TOP NAV -->
+  <header class="topnav">
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <div class="topnav-title" id="topnavTitle">Beranda</div>
+    <div class="topnav-right">
+      <div class="xp-display">
+        <span class="xp-icon">★</span>
+        <span id="xpDisplay">0 XP</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTAINER -->
+  <div class="page-container" id="pageContainer">
+
+    <!-- ===== HOME PAGE ===== -->
+    <section class="page active" id="page-home">
+      <div class="hero-section">
+        <div class="hero-badge">Portal Pembelajaran #1</div>
+        <h1 class="hero-title">Kuasai Akuntansi<br /><em>Dari Nol Hingga Expert</em></h1>
+        <p class="hero-desc">Panduan terstruktur, bertahap, dan lengkap untuk siapa saja — dari pemula total hingga profesional yang ingin naik level.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="navigateTo('level0')">Mulai Belajar →</button>
+          <button class="btn-ghost" onclick="navigateTo('roadmap')">Lihat Peta Belajar</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-num">2</div>
+            <div class="stat-lbl">Modul</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">31+</div>
+            <div class="stat-lbl">Topik</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">100+</div>
+            <div class="stat-lbl">Soal Quiz</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title-row">
+        <h2 class="section-title">Modul Pembelajaran</h2>
+        <span class="section-sub">Pilih modul yang ingin dipelajari.</span>
+      </div>
+
+      <div class="module-cards-grid">
+        <div class="module-card" onclick="navigateTo('module1')">
+          <div class="mc-badge">MODUL 1</div>
+          <h3>Akuntansi Dasar</h3>
+          <p>Pembelajaran akuntansi dari nol hingga expert level untuk bisnis swasta.</p>
+          <div class="mc-footer"><span>7 Level</span><span>→</span></div>
+        </div>
+        <div class="module-card" onclick="navigateTo('module2')">
+          <div class="mc-badge">MODUL 2</div>
+          <h3>Akuntansi Sektor Publik</h3>
+          <p>Akuntansi untuk entitas pemerintah dan organisasi publik.</p>
+          <div class="mc-footer"><span>3 Level</span><span>→</span></div>
+        </div>
+        <div class="module-card" onclick="navigateTo('module3')">
+          <div class="mc-badge">MODUL 3</div>
+          <h3>Akuntansi Manajemen</h3>
+          <p>Akuntansi untuk pengambilan keputusan manajerial dan perencanaan strategis.</p>
+          <div class="mc-footer"><span>3 Level</span><span>→</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ROADMAP PAGE ===== -->
+    <section class="page" id="page-roadmap">
+      <div class="page-header">
+        <h1>Peta Belajar Akuntansi</h1>
+        <p>Ikuti urutan ini dari atas ke bawah. Setiap level membangun fondasi untuk level berikutnya.</p>
+      </div>
+      <div class="roadmap-container">
+        <div class="roadmap-line"></div>
+        <div class="roadmap-item" onclick="navigateTo('level0')">
+          <div class="roadmap-dot" style="background:var(--l0)">0</div>
+          <div class="roadmap-content">
+            <div class="roadmap-level">LEVEL 0 — PRA-AKUNTANSI</div>
+            <h3>Fondasi Bisnis & Keuangan</h3>
+            <p>Memahami bisnis, uang, transaksi, dan alasan akuntansi ada. Wajib sebelum apapun.</p>
+            <div class="roadmap-topics">Bisnis · Transaksi · Bukti Transaksi · Mengapa Akuntansi</div>
+          </div>
+        </div>
+        <div class="roadmap-item" onclick="navigateTo('level1')">
+          <div class="roadmap-dot" style="background:var(--l1)">1</div>
+          <div class="roadmap-content">
+            <div class="roadmap-level">LEVEL 1 — KONSEP DASAR</div>
+            <h3>Bahasa & Logika Akuntansi</h3>
+            <p>Prinsip-prinsip yang mendasari semua akuntansi. Sangat penting untuk dipahami sebelum praktek.</p>
+            <div class="roadmap-topics">Entitas · Going Concern · Akrual vs Kas · Persamaan Akuntansi · Klasifikasi Akun</div>
+          </div>
+        </div>
+        <div class="roadmap-item" onclick="navigateTo('level2')">
+          <div class="roadmap-dot" style="background:var(--l2)">2</div>
+          <div class="roadmap-content">
+            <div class="roadmap-level">LEVEL 2 — DASAR OPERASIONAL</div>
+            <h3>Teknik Pencatatan Dasar</h3>
+            <p>Di sinilah Anda mulai "berakuntansi" secara nyata — mencatat transaksi ke dalam jurnal.</p>
+            <div class="roadmap-topics">Debit & Kredit · Jurnal Umum · Buku Besar</div>
+          </div>
+        </div>
+        <div class="roadmap-item" onclick="navigateTo('level3')">
+          <div class="roadmap-dot" style="background:var(--l3)">3</div>
+          <div class="roadmap-content">
+            <div class="roadmap-level">LEVEL 3 — SIKLUS AKUNTANSI</div>
+            <h3>Siklus Akuntansi Lengkap</h3>
+            <p>Proses lengkap dari awal hingga menghasilkan data siap lapor.</p>
+            <div class="roadmap-topics">Neraca Saldo · Jurnal Penyesuaian · NS Setelah Penyesuaian</div>
+          </div>
+        </div>
+        <div class="roadmap-item" onclick="navigateTo('level4')">
+          <div class="roadmap-dot" style="background:var(--l4)">4</div>
+          <div class="roadmap-content">
+            <div class="roadmap-level">LEVEL 4 — LAPORAN KEUANGAN</div>
+            <h3>Output Utama Akuntansi</h3>
+            <p>Menyusun empat laporan keuangan standar yang digunakan dunia bisnis global.</p>
+            <div class="roadmap-topics">Laba Rugi · Perubahan Modal · Neraca · Arus Kas</div>
+          </div>
+        </div>
+        <div class="roadmap-item" onclick="navigateTo('level5')">
+          <div class="roadmap-dot" style="background:var(--l5)">5</div>
+          <div class="roadmap-content">
+            <div class="roadmap-level">LEVEL 5 — ANALISIS & PENGUATAN</div>
+            <h3>Membaca & Menganalisis Laporan</h3>
+            <p>Bukan hanya membuat laporan — tapi memahami apa yang dikatakan angka-angka tersebut.</p>
+            <div class="roadmap-topics">Analisis Rasio · Kesalahan Umum Pemula</div>
+          </div>
+        </div>
+        <div class="roadmap-item" onclick="navigateTo('level6')">
+          <div class="roadmap-dot" style="background:var(--l6)">6</div>
+          <div class="roadmap-content">
+            <div class="roadmap-level">LEVEL 6 — EXPERT</div>
+            <h3>Akuntansi Tingkat Lanjut</h3>
+            <p>Materi untuk profesional dan mahasiswa akuntansi tingkat lanjut.</p>
+            <div class="roadmap-topics">Akrual Lanjutan · Penyusutan · IFRS vs GAAP · Studi Kasus</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MODULE 1 ===== -->
+    <section class="page" id="page-module1">
+      <div class="page-header">
+        <h1>Modul 1: Akuntansi Dasar</h1>
+        <p>Pembelajaran akuntansi dari nol hingga expert level untuk bisnis swasta.</p>
+      </div>
+
+      <div class="section-title-row">
+        <h2 class="section-title">Level Pembelajaran</h2>
+        <span class="section-sub">Urut. Terstruktur. Tidak ada lompatan.</span>
+      </div>
+
+      <div class="level-cards-grid">
+        <div class="level-card" onclick="navigateTo('level0')">
+          <div class="lc-badge" style="background:var(--l0)">LEVEL 0</div>
+          <h3>Pra-Akuntansi</h3>
+          <p>Bisnis, uang, transaksi & mengapa akuntansi penting</p>
+          <div class="lc-footer"><span>3 Topik</span><span>→</span></div>
+        </div>
+        <div class="level-card" onclick="navigateTo('level1')">
+          <div class="lc-badge" style="background:var(--l1)">LEVEL 1</div>
+          <h3>Konsep Dasar</h3>
+          <p>Entitas, going concern, persamaan akuntansi, klasifikasi akun</p>
+          <div class="lc-footer"><span>3 Topik</span><span>→</span></div>
+        </div>
+        <div class="level-card" onclick="navigateTo('level2')">
+          <div class="lc-badge" style="background:var(--l2)">LEVEL 2</div>
+          <h3>Dasar Operasional</h3>
+          <p>Debit-kredit, jurnal umum, buku besar</p>
+          <div class="lc-footer"><span>3 Topik</span><span>→</span></div>
+        </div>
+        <div class="level-card" onclick="navigateTo('level3')">
+          <div class="lc-badge" style="background:var(--l3)">LEVEL 3</div>
+          <h3>Siklus Akuntansi</h3>
+          <p>Neraca saldo, jurnal penyesuaian, neraca saldo setelah penyesuaian</p>
+          <div class="lc-footer"><span>3 Topik</span><span>→</span></div>
+        </div>
+        <div class="level-card" onclick="navigateTo('level4')">
+          <div class="lc-badge" style="background:var(--l4)">LEVEL 4</div>
+          <h3>Laporan Keuangan</h3>
+          <p>Laba rugi, perubahan modal, neraca, arus kas</p>
+          <div class="lc-footer"><span>4 Topik</span><span>→</span></div>
+        </div>
+        <div class="level-card" onclick="navigateTo('level5')">
+          <div class="lc-badge" style="background:var(--l5)">LEVEL 5</div>
+          <h3>Analisis & Penguatan</h3>
+          <p>Analisis laporan keuangan & kesalahan umum</p>
+          <div class="lc-footer"><span>2 Topik</span><span>→</span></div>
+        </div>
+        <div class="level-card" onclick="navigateTo('level6')">
+          <div class="lc-badge" style="background:var(--l6)">LEVEL 6</div>
+          <h3>Expert Level</h3>
+          <p>IFRS vs GAAP, penyusutan lanjutan, studi kasus nyata</p>
+          <div class="lc-footer"><span>4 Topik</span><span>→</span></div>
+        </div>
+        <div class="level-card quiz-card" onclick="navigateTo('quiz')">
+          <div class="lc-badge" style="background:#e74c3c">QUIZ</div>
+          <h3>Ujian & Evaluasi</h3>
+          <p>Uji pemahaman per level dengan sistem penilaian otomatis</p>
+          <div class="lc-footer"><span>70+ Soal</span><span>→</span></div>
+        </div>
+      </div>
+
+      <div class="level-nav-row">
+        <button class="btn-ghost" onclick="navigateTo('home')">← Beranda</button>
+        <button class="btn-secondary" onclick="completeModule(1)">Selesaikan Modul 1</button>
+      </div>
+    </section>
+
+    <!-- ===== MODULE 2 ===== -->
+    <section class="page" id="page-module2">
+      <div class="page-header">
+        <h1>Modul 2: Akuntansi Sektor Publik</h1>
+        <p>Akuntansi untuk entitas pemerintah dan organisasi publik.</p>
+      </div>
+
+      <div class="section-title-row">
+        <h2 class="section-title">Level Pembelajaran</h2>
+        <span class="section-sub">Urut. Terstruktur. Tidak ada lompatan.</span>
+      </div>
+
+      <div class="level-cards-grid">
+        <div class="level-card" onclick="navigateTo('level7')">
+          <div class="lc-badge" style="background:var(--l7)">LEVEL 7</div>
+          <h3>Pengantar Akuntansi Publik</h3>
+          <p>Perbedaan akuntansi publik vs swasta, entitas pemerintah, prinsip-prinsip dasar</p>
+          <div class="lc-footer"><span>3 Topik</span><span>→</span></div>
+        </div>
+        <div class="level-card" onclick="navigateTo('level8')">
+          <div class="lc-badge" style="background:var(--l8)">LEVEL 8</div>
+          <h3>Pengelolaan Keuangan Publik</h3>
+          <p>Anggaran, pengadaan, pengendalian internal, pelaporan keuangan publik</p>
+          <div class="lc-footer"><span>3 Topik</span><span>→</span></div>
+        </div>
+        <div class="level-card" onclick="navigateTo('level9')">
+          <div class="lc-badge" style="background:var(--l9)">LEVEL 9</div>
+          <h3>Audit & Etika Publik</h3>
+          <p>Audit keuangan publik, etika pegawai negeri, transparansi dan akuntabilitas</p>
+          <div class="lc-footer"><span>3 Topik</span><span>→</span></div>
+        </div>
+        <div class="level-card quiz-card" onclick="navigateTo('quiz-public')">
+          <div class="lc-badge" style="background:#e74c3c">QUIZ</div>
+          <h3>Ujian Modul Publik</h3>
+          <p>Uji pemahaman akuntansi sektor publik</p>
+          <div class="lc-footer"><span>30 Soal</span><span>→</span></div>
+        </div>
+      </div>
+
+      <div class="level-nav-row">
+        <button class="btn-ghost" onclick="navigateTo('home')">← Beranda</button>
+      </div>
+    </section>
+
+    <!-- ===== LEVEL 0 ===== -->
+    <section class="page" id="page-level0">
+      <div class="level-header" style="--lcolor:var(--l0)">
+        <div class="level-tag">LEVEL 0</div>
+        <h1>Pra-Akuntansi</h1>
+        <p>Sebelum belajar akuntansi, kita perlu memahami konteksnya. Apa itu bisnis? Bagaimana uang berpindah tangan? Mengapa pencatatan itu penting?</p>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">01</div>
+        <h2 class="topic-title">Apa itu Bisnis?</h2>
+        <div class="topic-content">
+          <p>Bisnis adalah kegiatan yang melibatkan <strong>pertukaran nilai</strong> antara dua pihak atau lebih. Seseorang menyediakan produk atau jasa, pihak lain membayar untuk mendapatkannya.</p>
+          <div class="concept-box">
+            <div class="concept-title">🏪 Contoh Sederhana</div>
+            <p>Warung Makan Ibu Sari menjual nasi goreng seharga Rp 15.000. Pelanggan membayar Rp 15.000 dan mendapat makanan. Inilah bisnis — pertukaran nilai.</p>
+          </div>
+          <p>Bisnis bisa berbentuk:</p>
+          <ul class="styled-list">
+            <li><strong>Usaha perorangan</strong> — dimiliki satu orang (warung, toko kelontong)</li>
+            <li><strong>Persekutuan</strong> — dimiliki dua orang atau lebih (firma, CV)</li>
+            <li><strong>Perseroan</strong> — entitas hukum terpisah (PT, Tbk)</li>
+          </ul>
+          <div class="key-point">
+            <span class="key-icon">💡</span>
+            <span>Setiap bisnis, sebesar atau sekecil apapun, membutuhkan pencatatan keuangan untuk bertahan dan berkembang.</span>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video Pengantar: Apa itu Bisnis & Akuntansi</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/yRY0coCHI3Y" title="Pengantar Akuntansi" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">02</div>
+        <h2 class="topic-title">Uang, Transaksi, dan Bukti Transaksi</h2>
+        <div class="topic-content">
+          <p>Setiap kali bisnis melakukan sesuatu yang melibatkan uang atau perubahan nilai, itu disebut <strong>transaksi keuangan</strong>.</p>
+
+          <div class="concept-box">
+            <div class="concept-title">📋 Jenis-jenis Transaksi</div>
+            <div class="mini-table">
+              <div class="mini-row header-row"><span>Jenis</span><span>Contoh</span></div>
+              <div class="mini-row"><span>Penerimaan Kas</span><span>Pelanggan bayar tunai</span></div>
+              <div class="mini-row"><span>Pengeluaran Kas</span><span>Bayar gaji karyawan</span></div>
+              <div class="mini-row"><span>Pembelian Kredit</span><span>Beli barang, bayar nanti</span></div>
+              <div class="mini-row"><span>Penjualan Kredit</span><span>Jual barang, terima bayar nanti</span></div>
+            </div>
+          </div>
+
+          <h3>Bukti Transaksi</h3>
+          <p>Setiap transaksi HARUS memiliki bukti tertulis. Tanpa bukti, kita tidak bisa mencatat dengan benar.</p>
+          <ul class="styled-list">
+            <li><strong>Kuitansi</strong> — bukti pembayaran</li>
+            <li><strong>Faktur (Invoice)</strong> — tagihan dari penjual ke pembeli</li>
+            <li><strong>Nota</strong> — bukti transaksi informal</li>
+            <li><strong>Slip Bank</strong> — bukti transfer/setor</li>
+            <li><strong>Bukti Kas Masuk/Keluar</strong> — dokumen internal perusahaan</li>
+          </ul>
+          <div class="key-point">
+            <span class="key-icon">⚠️</span>
+            <span>"No document, no entry" — tidak ada bukti, jangan dicatat. Ini prinsip dasar akuntansi.</span>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Dokumen Sumber & Bukti Transaksi</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/HIziPpn8Fwc" title="Bukti Transaksi" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">03</div>
+        <h2 class="topic-title">Mengapa Akuntansi Dibutuhkan?</h2>
+        <div class="topic-content">
+          <p>Bayangkan Anda menjalankan toko tanpa catatan apapun. Setelah sebulan, Anda tidak tahu: apakah sudah untung atau rugi? Berapa uang yang harus ditagih? Berapa hutang yang harus dibayar?</p>
+
+          <div class="concept-box">
+            <div class="concept-title">🎯 Fungsi Akuntansi</div>
+            <p><strong>Akuntansi</strong> adalah sistem untuk <em>mengidentifikasi, mencatat, mengklasifikasi, mengikhtisarkan, dan melaporkan</em> transaksi keuangan sehingga menghasilkan informasi yang berguna untuk pengambilan keputusan.</p>
+          </div>
+
+          <p>Siapa yang membutuhkan informasi akuntansi?</p>
+          <ul class="styled-list">
+            <li><strong>Pemilik bisnis</strong> — mengetahui kinerja dan posisi keuangan</li>
+            <li><strong>Investor</strong> — memutuskan apakah akan berinvestasi</li>
+            <li><strong>Bank/Kreditur</strong> — menilai kemampuan membayar hutang</li>
+            <li><strong>Pemerintah/Pajak</strong> — menghitung kewajiban pajak</li>
+            <li><strong>Manajemen</strong> — membuat keputusan strategis</li>
+          </ul>
+
+          <div class="summary-box">
+            <div class="summary-title">📌 Ringkasan Level 0</div>
+            <ul>
+              <li>Bisnis = pertukaran nilai</li>
+              <li>Transaksi = kejadian keuangan yang dicatat</li>
+              <li>Bukti transaksi = dokumen pendukung wajib</li>
+              <li>Akuntansi = sistem informasi keuangan</li>
+            </ul>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Pengertian & Tujuan Akuntansi</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/yRY0coCHI3Y" title="Tujuan Akuntansi" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-nav-row">
+        <button class="btn-ghost" onclick="navigateTo('home')">← Beranda</button>
+        <button class="btn-primary" onclick="navigateTo('level1')">Level 1: Konsep Dasar →</button>
+      </div>
+    </section>
+
+    <!-- ===== LEVEL 1 ===== -->
+    <section class="page" id="page-level1">
+      <div class="level-header" style="--lcolor:var(--l1)">
+        <div class="level-tag">LEVEL 1</div>
+        <h1>Konsep Dasar Akuntansi</h1>
+        <p>Fondasi teoritis akuntansi yang harus Anda pahami sebelum mulai mencatat transaksi apapun.</p>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">04</div>
+        <h2 class="topic-title">Konsep Dasar Akuntansi</h2>
+        <div class="topic-content">
+          <p>Akuntansi dibangun di atas sejumlah <strong>prinsip dan konsep</strong> yang telah disepakati secara internasional. Ini adalah "aturan main" yang membuat laporan keuangan bisa diperbandingkan dan dipercaya.</p>
+
+          <div class="concept-row">
+            <div class="concept-card">
+              <div class="cc-icon">🏢</div>
+              <div class="cc-title">Konsep Entitas Bisnis</div>
+              <div class="cc-desc">Keuangan bisnis HARUS dipisahkan dari keuangan pribadi pemilik. Uang pribadi Anda bukan uang perusahaan, meski Anda pemiliknya.</div>
+              <div class="cc-example">Contoh: Modal yang disetorkan ke perusahaan dicatat sebagai kewajiban perusahaan kepada pemilik, bukan milik pemilik secara pribadi.</div>
+            </div>
+            <div class="concept-card">
+              <div class="cc-icon">♾️</div>
+              <div class="cc-title">Going Concern (Kelangsungan Usaha)</div>
+              <div class="cc-desc">Akuntansi mengasumsikan bisnis akan terus berjalan selamanya, kecuali ada bukti sebaliknya.</div>
+              <div class="cc-example">Dampak: Aset dicatat berdasarkan harga perolehan, bukan harga jual segera (likuidasi).</div>
+            </div>
+            <div class="concept-card">
+              <div class="cc-icon">📅</div>
+              <div class="cc-title">Periodisasi (Periode Akuntansi)</div>
+              <div class="cc-desc">Kinerja bisnis dibagi ke dalam periode waktu tertentu (bulanan, kuartalan, tahunan).</div>
+              <div class="cc-example">Contoh: Laporan keuangan per 31 Desember 2024. Ini memudahkan perbandingan antar periode.</div>
+            </div>
+            <div class="concept-card">
+              <div class="cc-icon">💰</div>
+              <div class="cc-title">Basis Kas vs Basis Akrual</div>
+              <div class="cc-desc"><strong>Kas:</strong> dicatat saat uang diterima/dibayar.<br/><strong>Akrual:</strong> dicatat saat transaksi terjadi, meski uang belum pindah.</div>
+              <div class="cc-example">Sebagian besar bisnis modern menggunakan basis akrual karena lebih mencerminkan realitas ekonomi.</div>
+            </div>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Prinsip-Prinsip Dasar Akuntansi</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/EsGc40_Q3tM" title="Prinsip Akuntansi" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">05</div>
+        <h2 class="topic-title">Persamaan Dasar Akuntansi</h2>
+        <div class="topic-content">
+          <p>Inilah jantung dari seluruh akuntansi. Persamaan ini selalu HARUS seimbang, tanpa terkecuali.</p>
+
+          <div class="formula-box">
+            <div class="formula-main">ASET = KEWAJIBAN + EKUITAS</div>
+            <div class="formula-sub">atau: A = L + E</div>
+          </div>
+
+          <div class="mini-table">
+            <div class="mini-row header-row"><span>Komponen</span><span>Artinya</span><span>Contoh</span></div>
+            <div class="mini-row"><span><strong>Aset</strong></span><span>Apa yang DIMILIKI perusahaan</span><span>Kas, gedung, kendaraan</span></div>
+            <div class="mini-row"><span><strong>Kewajiban</strong></span><span>Apa yang DIHUTANG ke pihak luar</span><span>Hutang bank, hutang dagang</span></div>
+            <div class="mini-row"><span><strong>Ekuitas</strong></span><span>Apa yang menjadi HAK PEMILIK</span><span>Modal disetor, laba ditahan</span></div>
+          </div>
+
+          <div class="concept-box">
+            <div class="concept-title">📊 Simulasi Persamaan</div>
+            <p>Pak Ahmad mendirikan toko dengan uang pribadi Rp 50 juta dan meminjam Rp 20 juta dari bank.</p>
+            <div class="formula-sim">
+              <span>Aset (Kas) = Rp 70 juta</span>
+              <span>=</span>
+              <span>Kewajiban Rp 20 juta</span>
+              <span>+</span>
+              <span>Ekuitas Rp 50 juta</span>
+            </div>
+            <p>✅ Seimbang! 70 = 20 + 50</p>
+          </div>
+
+          <div class="key-point">
+            <span class="key-icon">💡</span>
+            <span>Setiap transaksi akan selalu mempengaruhi minimal dua sisi persamaan ini secara seimbang. Ini disebut sistem pencatatan berpasangan (double-entry).</span>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Persamaan Dasar Akuntansi</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/lT4IxKMJpwM" title="Persamaan Akuntansi" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">06</div>
+        <h2 class="topic-title">Klasifikasi Akun</h2>
+        <div class="topic-content">
+          <p>Semua transaksi keuangan diklasifikasikan ke dalam 5 kelompok akun utama. Pahami ini, dan Anda sudah menguasai 50% akuntansi dasar.</p>
+
+          <div class="account-grid">
+            <div class="acct-card acct-asset">
+              <div class="acct-badge">ASET</div>
+              <p>Sumber daya yang dimiliki perusahaan dengan nilai ekonomi</p>
+              <div class="acct-examples">Kas · Piutang · Persediaan · Peralatan · Tanah · Gedung</div>
+              <div class="acct-rule">Bertambah: DEBIT | Berkurang: KREDIT</div>
+            </div>
+            <div class="acct-card acct-liab">
+              <div class="acct-badge">KEWAJIBAN</div>
+              <p>Hutang atau kewajiban kepada pihak eksternal</p>
+              <div class="acct-examples">Hutang Dagang · Hutang Bank · Hutang Gaji · Pendapatan Diterima Dimuka</div>
+              <div class="acct-rule">Bertambah: KREDIT | Berkurang: DEBIT</div>
+            </div>
+            <div class="acct-card acct-equity">
+              <div class="acct-badge">EKUITAS</div>
+              <p>Kepemilikan pemilik atas aset perusahaan setelah dikurangi kewajiban</p>
+              <div class="acct-examples">Modal · Laba Ditahan · Saham Biasa</div>
+              <div class="acct-rule">Bertambah: KREDIT | Berkurang: DEBIT</div>
+            </div>
+            <div class="acct-card acct-revenue">
+              <div class="acct-badge">PENDAPATAN</div>
+              <p>Penghasilan dari kegiatan utama bisnis</p>
+              <div class="acct-examples">Pendapatan Jasa · Penjualan · Pendapatan Sewa</div>
+              <div class="acct-rule">Bertambah: KREDIT | Berkurang: DEBIT</div>
+            </div>
+            <div class="acct-card acct-expense">
+              <div class="acct-badge">BEBAN</div>
+              <p>Pengorbanan sumber daya untuk menghasilkan pendapatan</p>
+              <div class="acct-examples">Beban Gaji · Beban Sewa · Beban Listrik · HPP</div>
+              <div class="acct-rule">Bertambah: DEBIT | Berkurang: KREDIT</div>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-title">📌 Ringkasan Level 1</div>
+            <ul>
+              <li>4 konsep dasar: Entitas, Going Concern, Periodisasi, Akrual</li>
+              <li>Persamaan dasar: Aset = Kewajiban + Ekuitas (selalu seimbang)</li>
+              <li>5 kelompok akun: Aset, Kewajiban, Ekuitas, Pendapatan, Beban</li>
+            </ul>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Klasifikasi Akun Akuntansi</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/L4q7v3kPaJE" title="Klasifikasi Akun" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-nav-row">
+        <button class="btn-ghost" onclick="navigateTo('level0')">← Level 0</button>
+        <button class="btn-primary" onclick="navigateTo('level2')">Level 2: Operasional →</button>
+      </div>
+    </section>
+
+    <!-- ===== LEVEL 2 ===== -->
+    <section class="page" id="page-level2">
+      <div class="level-header" style="--lcolor:var(--l2)">
+        <div class="level-tag">LEVEL 2</div>
+        <h1>Dasar Operasional</h1>
+        <p>Di sini Anda mulai benar-benar "berakuntansi". Pelajari cara mencatat setiap transaksi secara sistematis.</p>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">07</div>
+        <h2 class="topic-title">Debit dan Kredit</h2>
+        <div class="topic-content">
+          <p>Debit dan Kredit adalah dua sisi dari setiap pencatatan akuntansi. Ini bukan berarti "tambah" dan "kurang" — artinya tergantung jenis akunnya.</p>
+
+          <div class="debit-credit-visual">
+            <div class="dc-side dc-debit">
+              <div class="dc-label">DEBIT (D)</div>
+              <div class="dc-icon">←</div>
+              <ul>
+                <li>Menambah ASET</li>
+                <li>Menambah BEBAN</li>
+                <li>Mengurangi KEWAJIBAN</li>
+                <li>Mengurangi EKUITAS</li>
+                <li>Mengurangi PENDAPATAN</li>
+              </ul>
+            </div>
+            <div class="dc-mid">T-Account</div>
+            <div class="dc-side dc-kredit">
+              <div class="dc-label">KREDIT (K)</div>
+              <div class="dc-icon">→</div>
+              <ul>
+                <li>Menambah KEWAJIBAN</li>
+                <li>Menambah EKUITAS</li>
+                <li>Menambah PENDAPATAN</li>
+                <li>Mengurangi ASET</li>
+                <li>Mengurangi BEBAN</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="concept-box">
+            <div class="concept-title">🧠 Cara Mudah Mengingat (PEARLS)</div>
+            <p>Akun yang normal saldonya DEBIT: <strong>P</strong>ermanen (Aset), <strong>E</strong>xpense (Beban)<br/>
+            Akun yang normal saldonya KREDIT: <strong>L</strong>iability (Kewajiban), <strong>S</strong>tockholders' Equity (Ekuitas), Revenue (Pendapatan)</p>
+          </div>
+
+          <div class="key-point">
+            <span class="key-icon">⚖️</span>
+            <span>Aturan emas: Total DEBIT harus selalu SAMA dengan total KREDIT dalam setiap jurnal.</span>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Konsep Debit dan Kredit</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/MoFM63ZeVs8" title="Debit Kredit" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">08</div>
+        <h2 class="topic-title">Jurnal Umum</h2>
+        <div class="topic-content">
+          <p>Jurnal adalah catatan kronologis semua transaksi keuangan. Ibarat "buku harian" perusahaan. Setiap transaksi dicatat dengan format yang baku.</p>
+
+          <div class="journal-demo">
+            <div class="journal-header">
+              <span>JURNAL UMUM — Toko Maju Jaya — Januari 2025</span>
+            </div>
+            <div class="journal-col-header">
+              <span>Tgl</span><span>Akun & Keterangan</span><span>Ref</span><span>Debit</span><span>Kredit</span>
+            </div>
+            <div class="journal-entry">
+              <span>3/1</span>
+              <span><span class="je-account">Kas</span><br/><span class="je-credit-line">   Modal, Pak Ahmad</span><br/><span class="je-desc">(Setoran modal awal)</span></span>
+              <span>111<br/>311</span>
+              <span>50.000.000<br/>—</span>
+              <span>—<br/>50.000.000</span>
+            </div>
+            <div class="journal-entry">
+              <span>5/1</span>
+              <span><span class="je-account">Peralatan Toko</span><br/><span class="je-credit-line">   Kas</span><br/><span class="je-desc">(Beli peralatan tunai)</span></span>
+              <span>141<br/>111</span>
+              <span>10.000.000<br/>—</span>
+              <span>—<br/>10.000.000</span>
+            </div>
+            <div class="journal-entry">
+              <span>10/1</span>
+              <span><span class="je-account">Persediaan Barang</span><br/><span class="je-credit-line">   Hutang Dagang</span><br/><span class="je-desc">(Beli barang kredit)</span></span>
+              <span>131<br/>211</span>
+              <span>15.000.000<br/>—</span>
+              <span>—<br/>15.000.000</span>
+            </div>
+            <div class="journal-entry">
+              <span>15/1</span>
+              <span><span class="je-account">Kas</span><br/><span class="je-credit-line">   Pendapatan Jasa</span><br/><span class="je-desc">(Terima pembayaran jasa)</span></span>
+              <span>111<br/>411</span>
+              <span>5.000.000<br/>—</span>
+              <span>—<br/>5.000.000</span>
+            </div>
+          </div>
+
+          <div class="key-point">
+            <span class="key-icon">📝</span>
+            <span>Perhatikan: akun yang didebit ditulis rata kiri, akun yang dikredit ditulis menjorok ke kanan. Total debit = total kredit di setiap entri.</span>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Cara Membuat Jurnal Umum</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/5w5KNFUf7jM" title="Jurnal Umum" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">09</div>
+        <h2 class="topic-title">Posting ke Buku Besar</h2>
+        <div class="topic-content">
+          <p>Setelah dibuat, entri jurnal dipindahkan (diposting) ke Buku Besar. Buku besar adalah kumpulan T-Account — satu akun per halaman.</p>
+
+          <div class="ledger-demo">
+            <div class="ledger-title">Buku Besar — Akun: KAS (No. 111)</div>
+            <div class="ledger-table">
+              <div class="lt-header">
+                <span>Tgl</span><span>Keterangan</span><span>Ref</span><span>Debit</span><span>Kredit</span><span>Saldo</span>
+              </div>
+              <div class="lt-row">
+                <span>3/1</span><span>Modal Pak Ahmad</span><span>JU-1</span><span>50.000.000</span><span>—</span><span>50.000.000</span>
+              </div>
+              <div class="lt-row">
+                <span>5/1</span><span>Beli Peralatan</span><span>JU-1</span><span>—</span><span>10.000.000</span><span>40.000.000</span>
+              </div>
+              <div class="lt-row">
+                <span>15/1</span><span>Penerimaan Jasa</span><span>JU-1</span><span>5.000.000</span><span>—</span><span>45.000.000</span>
+              </div>
+              <div class="lt-total">
+                <span colspan="3">Saldo Akhir Kas</span><span></span><span></span><span><strong>45.000.000</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-title">📌 Ringkasan Level 2</div>
+            <ul>
+              <li>Debit menambah aset & beban; Kredit menambah kewajiban, ekuitas & pendapatan</li>
+              <li>Jurnal: catatan kronologis semua transaksi dengan format baku</li>
+              <li>Buku Besar: kumpulan saldo per akun, hasil posting dari jurnal</li>
+            </ul>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Posting ke Buku Besar</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/3V5LRN7dVyI" title="Buku Besar" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-nav-row">
+        <button class="btn-ghost" onclick="navigateTo('level1')">← Level 1</button>
+        <button class="btn-primary" onclick="navigateTo('level3')">Level 3: Siklus Akuntansi →</button>
+      </div>
+    </section>
+
+    <!-- ===== LEVEL 3 ===== -->
+    <section class="page" id="page-level3">
+      <div class="level-header" style="--lcolor:var(--l3)">
+        <div class="level-tag">LEVEL 3</div>
+        <h1>Siklus Akuntansi</h1>
+        <p>Proses lengkap dari pencatatan transaksi hingga data siap digunakan untuk menyusun laporan keuangan.</p>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">10</div>
+        <h2 class="topic-title">Neraca Saldo (Trial Balance)</h2>
+        <div class="topic-content">
+          <p>Setelah semua posting ke buku besar, kita menyusun <strong>Neraca Saldo</strong> — daftar semua akun beserta saldonya. Tujuannya: memastikan total debit = total kredit.</p>
+
+          <div class="trial-balance-demo">
+            <div class="tb-title">NERACA SALDO — Toko Maju Jaya — 31 Januari 2025</div>
+            <div class="tb-header"><span>No.</span><span>Nama Akun</span><span>Debit</span><span>Kredit</span></div>
+            <div class="tb-row"><span>111</span><span>Kas</span><span>45.000.000</span><span>—</span></div>
+            <div class="tb-row"><span>121</span><span>Piutang Dagang</span><span>8.000.000</span><span>—</span></div>
+            <div class="tb-row"><span>131</span><span>Persediaan Barang</span><span>15.000.000</span><span>—</span></div>
+            <div class="tb-row"><span>141</span><span>Peralatan Toko</span><span>10.000.000</span><span>—</span></div>
+            <div class="tb-row"><span>211</span><span>Hutang Dagang</span><span>—</span><span>15.000.000</span></div>
+            <div class="tb-row"><span>311</span><span>Modal Pak Ahmad</span><span>—</span><span>50.000.000</span></div>
+            <div class="tb-row"><span>411</span><span>Pendapatan Jasa</span><span>—</span><span>18.000.000</span></div>
+            <div class="tb-row"><span>511</span><span>Beban Gaji</span><span>5.000.000</span><span>—</span></div>
+            <div class="tb-total"><span></span><span><strong>TOTAL</strong></span><span><strong>83.000.000</strong></span><span><strong>83.000.000</strong></span></div>
+          </div>
+
+          <div class="key-point">
+            <span class="key-icon">✅</span>
+            <span>Total debit = Total kredit = Rp 83.000.000. Neraca saldo seimbang! Jika tidak seimbang, ada kesalahan posting yang harus dicari.</span>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Cara Membuat Neraca Saldo</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/KEa5G-hJ8_4" title="Neraca Saldo" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">11</div>
+        <h2 class="topic-title">Jurnal Penyesuaian (Adjusting Entries)</h2>
+        <div class="topic-content">
+          <p>Di akhir periode, beberapa akun perlu <strong>disesuaikan</strong> agar mencerminkan kondisi sesungguhnya. Ini adalah konsekuensi dari penggunaan basis akrual.</p>
+
+          <div class="mini-table">
+            <div class="mini-row header-row"><span>Jenis</span><span>Situasi</span><span>Penyesuaian</span></div>
+            <div class="mini-row"><span><strong>Beban Akrual</strong></span><span>Beban sudah terjadi, belum dibayar</span><span>Debit Beban / Kredit Hutang</span></div>
+            <div class="mini-row"><span><strong>Pendapatan Akrual</strong></span><span>Pendapatan sudah diperoleh, belum diterima</span><span>Debit Piutang / Kredit Pendapatan</span></div>
+            <div class="mini-row"><span><strong>Beban Dibayar Dimuka</strong></span><span>Sudah bayar, manfaat belum habis</span><span>Debit Beban / Kredit Aset</span></div>
+            <div class="mini-row"><span><strong>Penyusutan</strong></span><span>Aset tetap berkurang nilainya</span><span>Debit Beban Penyusutan / Kredit Akm. Penyusutan</span></div>
+          </div>
+
+          <div class="concept-box">
+            <div class="concept-title">📝 Contoh Jurnal Penyesuaian</div>
+            <p>Gaji karyawan Rp 2.000.000 untuk Januari belum dibayar per 31 Januari:</p>
+            <div class="journal-demo-small">
+              <div class="journal-entry-small">
+                <span>31/1</span>
+                <span><span class="je-account">Beban Gaji</span><br/><span class="je-credit-line">   Hutang Gaji</span></span>
+                <span>2.000.000<br/>—</span>
+                <span>—<br/>2.000.000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Jurnal Penyesuaian</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/VDlGZkGEz-Q" title="Jurnal Penyesuaian" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">12</div>
+        <h2 class="topic-title">Neraca Saldo Setelah Penyesuaian</h2>
+        <div class="topic-content">
+          <p>Setelah jurnal penyesuaian diposting, kita buat neraca saldo baru. Inilah data dasar untuk menyusun laporan keuangan.</p>
+          <div class="concept-box">
+            <div class="concept-title">🔄 Siklus Lengkap Akuntansi</div>
+            <div class="cycle-visual">
+              <div class="cycle-step">1. Bukti Transaksi</div>
+              <div class="cycle-arrow">→</div>
+              <div class="cycle-step">2. Jurnal Umum</div>
+              <div class="cycle-arrow">→</div>
+              <div class="cycle-step">3. Buku Besar</div>
+              <div class="cycle-arrow">→</div>
+              <div class="cycle-step">4. Neraca Saldo</div>
+              <div class="cycle-arrow">→</div>
+              <div class="cycle-step">5. Jurnal Penyesuaian</div>
+              <div class="cycle-arrow">→</div>
+              <div class="cycle-step">6. NS Setelah Penyesuaian</div>
+              <div class="cycle-arrow">→</div>
+              <div class="cycle-step">7. Laporan Keuangan</div>
+            </div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-title">📌 Ringkasan Level 3</div>
+            <ul>
+              <li>Neraca saldo: verifikasi bahwa total debit = total kredit</li>
+              <li>Jurnal penyesuaian: menyesuaikan akun agar sesuai kondisi sesungguhnya</li>
+              <li>Siklus akuntansi terdiri dari 7 tahap utama</li>
+            </ul>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Siklus Akuntansi Lengkap</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/MV5XpIB_2BI" title="Siklus Akuntansi" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-nav-row">
+        <button class="btn-ghost" onclick="navigateTo('level2')">← Level 2</button>
+        <button class="btn-primary" onclick="navigateTo('level4')">Level 4: Laporan Keuangan →</button>
+      </div>
+    </section>
+
+    <!-- ===== LEVEL 4 ===== -->
+    <section class="page" id="page-level4">
+      <div class="level-header" style="--lcolor:var(--l4)">
+        <div class="level-tag">LEVEL 4</div>
+        <h1>Laporan Keuangan</h1>
+        <p>Output utama proses akuntansi. Empat laporan ini adalah "hasil akhir" yang dibaca oleh pemilik, investor, dan regulator.</p>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">13</div>
+        <h2 class="topic-title">Laporan Laba Rugi</h2>
+        <div class="topic-content">
+          <p>Laporan Laba Rugi (Income Statement) menunjukkan <strong>kinerja perusahaan</strong> selama satu periode — apakah untung atau rugi.</p>
+          <div class="formula-box"><div class="formula-main">LABA/RUGI = PENDAPATAN − BEBAN</div></div>
+          <div class="financial-stmt">
+            <div class="fs-title">LAPORAN LABA RUGI<br/>Toko Maju Jaya — Periode Januari 2025</div>
+            <div class="fs-section">
+              <div class="fs-item fs-revenue"><span>Pendapatan Jasa</span><span>Rp 18.000.000</span></div>
+              <div class="fs-divider"></div>
+              <div class="fs-item fs-expense-header"><span>Beban-beban:</span></div>
+              <div class="fs-item fs-expense"><span>Beban Gaji</span><span>(7.000.000)</span></div>
+              <div class="fs-item fs-expense"><span>Beban Sewa</span><span>(2.000.000)</span></div>
+              <div class="fs-item fs-expense"><span>Beban Utilitas</span><span>(500.000)</span></div>
+              <div class="fs-divider"></div>
+              <div class="fs-item fs-total"><span><strong>LABA BERSIH</strong></span><span><strong>Rp 8.500.000</strong></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Laporan Laba Rugi</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/uVHGgSXtQmE" title="Laporan Laba Rugi" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">14</div>
+        <h2 class="topic-title">Laporan Perubahan Modal</h2>
+        <div class="topic-content">
+          <p>Laporan ini menunjukkan <strong>pergerakan ekuitas pemilik</strong> selama satu periode.</p>
+          <div class="financial-stmt">
+            <div class="fs-title">LAPORAN PERUBAHAN MODAL<br/>Toko Maju Jaya — Januari 2025</div>
+            <div class="fs-section">
+              <div class="fs-item"><span>Modal Awal (1 Jan)</span><span>Rp 50.000.000</span></div>
+              <div class="fs-item fs-revenue"><span>Tambah: Laba Bersih</span><span>8.500.000</span></div>
+              <div class="fs-item fs-expense"><span>Kurang: Prive (Penarikan)</span><span>(1.000.000)</span></div>
+              <div class="fs-divider"></div>
+              <div class="fs-item fs-total"><span><strong>Modal Akhir (31 Jan)</strong></span><span><strong>Rp 57.500.000</strong></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Laporan Perubahan Modal</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/NKmqtv29Ssg" title="Laporan Perubahan Modal" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">15</div>
+        <h2 class="topic-title">Neraca (Balance Sheet)</h2>
+        <div class="topic-content">
+          <p>Neraca menunjukkan <strong>posisi keuangan perusahaan</strong> pada satu titik waktu tertentu. Mencerminkan persamaan: Aset = Kewajiban + Ekuitas.</p>
+          <div class="balance-sheet">
+            <div class="bs-title">NERACA — Toko Maju Jaya — 31 Januari 2025</div>
+            <div class="bs-body">
+              <div class="bs-col">
+                <div class="bs-col-title">ASET</div>
+                <div class="bs-section-title">Aset Lancar:</div>
+                <div class="bs-item"><span>Kas</span><span>Rp 45.000.000</span></div>
+                <div class="bs-item"><span>Piutang Dagang</span><span>8.000.000</span></div>
+                <div class="bs-item"><span>Persediaan</span><span>15.000.000</span></div>
+                <div class="bs-section-title">Aset Tidak Lancar:</div>
+                <div class="bs-item"><span>Peralatan Toko</span><span>10.000.000</span></div>
+                <div class="bs-total"><span>TOTAL ASET</span><span>Rp 78.000.000</span></div>
+              </div>
+              <div class="bs-col">
+                <div class="bs-col-title">KEWAJIBAN & EKUITAS</div>
+                <div class="bs-section-title">Kewajiban:</div>
+                <div class="bs-item"><span>Hutang Dagang</span><span>Rp 15.000.000</span></div>
+                <div class="bs-item"><span>Hutang Gaji</span><span>2.000.000</span></div>
+                <div class="bs-section-title">Ekuitas:</div>
+                <div class="bs-item"><span>Modal Pak Ahmad</span><span>57.500.000</span></div>
+                <div class="bs-divider"></div>
+                <div class="bs-total"><span>TOTAL K+E</span><span>Rp 74.500.000</span></div>
+                <div class="bs-note">⚠️ Perlu periksa ulang<br/>agar balance.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Neraca / Balance Sheet</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/J7DmWTUGmhs" title="Neraca" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">16</div>
+        <h2 class="topic-title">Laporan Arus Kas</h2>
+        <div class="topic-content">
+          <p>Laporan Arus Kas menunjukkan <strong>pergerakan kas</strong> dari mana asalnya dan ke mana perginya. Dibagi menjadi 3 aktivitas.</p>
+          <div class="cashflow-visual">
+            <div class="cf-section">
+              <div class="cf-title">💼 Aktivitas Operasi</div>
+              <p>Arus kas dari kegiatan bisnis utama (jual-beli produk/jasa, bayar gaji, dll.)</p>
+            </div>
+            <div class="cf-section">
+              <div class="cf-title">🏗️ Aktivitas Investasi</div>
+              <p>Arus kas dari pembelian/penjualan aset jangka panjang (mesin, tanah, investasi)</p>
+            </div>
+            <div class="cf-section">
+              <div class="cf-title">🏦 Aktivitas Pendanaan</div>
+              <p>Arus kas dari hutang bank, penerbitan saham, atau pembayaran dividen</p>
+            </div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-title">📌 Ringkasan Level 4</div>
+            <ul>
+              <li>4 laporan keuangan: Laba Rugi, Perubahan Modal, Neraca, Arus Kas</li>
+              <li>Laba Rugi → untuk melihat kinerja periode berjalan</li>
+              <li>Neraca → untuk melihat posisi keuangan saat ini</li>
+              <li>Arus Kas → untuk melihat pergerakan kas yang sesungguhnya</li>
+            </ul>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Laporan Arus Kas</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/TaFKf3xPRm8" title="Arus Kas" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-nav-row">
+        <button class="btn-ghost" onclick="navigateTo('level3')">← Level 3</button>
+        <button class="btn-primary" onclick="navigateTo('level5')">Level 5: Analisis →</button>
+      </div>
+    </section>
+
+    <!-- ===== LEVEL 5 ===== -->
+    <section class="page" id="page-level5">
+      <div class="level-header" style="--lcolor:var(--l5)">
+        <div class="level-tag">LEVEL 5</div>
+        <h1>Analisis & Penguatan</h1>
+        <p>Membaca laporan keuangan dengan mata seorang analis — bukan hanya menyusunnya.</p>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">17</div>
+        <h2 class="topic-title">Analisis Laporan Keuangan</h2>
+        <div class="topic-content">
+          <p>Laporan keuangan bukan hanya sekumpulan angka. Dengan analisis yang tepat, kita bisa membaca kesehatan, efisiensi, dan prospek sebuah bisnis.</p>
+          <h3>Analisis Rasio Keuangan Utama</h3>
+          <div class="ratio-grid">
+            <div class="ratio-card">
+              <div class="ratio-cat">LIKUIDITAS</div>
+              <div class="ratio-name">Current Ratio</div>
+              <div class="ratio-formula">Aset Lancar ÷ Kewajiban Lancar</div>
+              <div class="ratio-interp">Mengukur kemampuan bayar hutang jangka pendek. Ideal: &gt; 2x</div>
+            </div>
+            <div class="ratio-card">
+              <div class="ratio-cat">LIKUIDITAS</div>
+              <div class="ratio-name">Quick Ratio</div>
+              <div class="ratio-formula">(Kas + Piutang) ÷ Kewajiban Lancar</div>
+              <div class="ratio-interp">Lebih ketat dari current ratio. Ideal: &gt; 1x</div>
+            </div>
+            <div class="ratio-card">
+              <div class="ratio-cat">PROFITABILITAS</div>
+              <div class="ratio-name">Net Profit Margin</div>
+              <div class="ratio-formula">Laba Bersih ÷ Pendapatan × 100%</div>
+              <div class="ratio-interp">Berapa sen keuntungan dari setiap Rp 1 pendapatan</div>
+            </div>
+            <div class="ratio-card">
+              <div class="ratio-cat">PROFITABILITAS</div>
+              <div class="ratio-name">Return on Assets (ROA)</div>
+              <div class="ratio-formula">Laba Bersih ÷ Total Aset × 100%</div>
+              <div class="ratio-interp">Seberapa efisien aset menghasilkan laba</div>
+            </div>
+            <div class="ratio-card">
+              <div class="ratio-cat">SOLVABILITAS</div>
+              <div class="ratio-name">Debt to Equity Ratio</div>
+              <div class="ratio-formula">Total Hutang ÷ Total Ekuitas</div>
+              <div class="ratio-interp">Perbandingan hutang vs modal. Ideal: &lt; 1x untuk UKM</div>
+            </div>
+            <div class="ratio-card">
+              <div class="ratio-cat">EFISIENSI</div>
+              <div class="ratio-name">Asset Turnover</div>
+              <div class="ratio-formula">Pendapatan ÷ Total Aset</div>
+              <div class="ratio-interp">Seberapa efisien aset menghasilkan pendapatan</div>
+            </div>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Analisis Rasio Keuangan</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/Xn7KWR9EOGQ" title="Analisis Rasio" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">18</div>
+        <h2 class="topic-title">Kesalahan Umum Pemula</h2>
+        <div class="topic-content">
+          <p>Pelajari kesalahan-kesalahan ini agar Anda tidak harus mengalaminya sendiri.</p>
+          <div class="mistake-grid">
+            <div class="mistake-card">
+              <div class="mistake-num">01</div>
+              <div class="mistake-title">Mencampur Keuangan Pribadi & Bisnis</div>
+              <div class="mistake-desc">Ini melanggar konsep entitas bisnis. Buat rekening bank terpisah untuk bisnis Anda.</div>
+            </div>
+            <div class="mistake-card">
+              <div class="mistake-num">02</div>
+              <div class="mistake-title">Tidak Menyimpan Bukti Transaksi</div>
+              <div class="mistake-desc">Tanpa bukti, catatan tidak bisa diverifikasi. Simpan semua kuitansi, invoice, dan nota.</div>
+            </div>
+            <div class="mistake-card">
+              <div class="mistake-num">03</div>
+              <div class="mistake-title">Lupa Jurnal Penyesuaian</div>
+              <div class="mistake-desc">Melewatkan penyesuaian akan membuat laporan keuangan tidak akurat. Selalu buat di akhir periode.</div>
+            </div>
+            <div class="mistake-card">
+              <div class="mistake-num">04</div>
+              <div class="mistake-title">Salah Klasifikasi Akun</div>
+              <div class="mistake-desc">Misalnya: mencatat pembelian aset sebagai beban. Pahami perbedaan aset vs beban.</div>
+            </div>
+            <div class="mistake-card">
+              <div class="mistake-num">05</div>
+              <div class="mistake-title">Tidak Rekonsiliasi Bank</div>
+              <div class="mistake-desc">Saldo kas di buku bisa berbeda dengan saldo rekening bank. Lakukan rekonsiliasi setiap bulan.</div>
+            </div>
+            <div class="mistake-card">
+              <div class="mistake-num">06</div>
+              <div class="mistake-title">Menunda Pencatatan</div>
+              <div class="mistake-desc">Menunda mencatat transaksi membuat banyak hal terlupakan. Catat segera setelah transaksi terjadi.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-nav-row">
+        <button class="btn-ghost" onclick="navigateTo('level4')">← Level 4</button>
+        <button class="btn-primary" onclick="navigateTo('level6')">Level 6: Expert →</button>
+      </div>
+    </section>
+
+    <!-- ===== LEVEL 6 ===== -->
+    <section class="page" id="page-level6">
+      <div class="level-header" style="--lcolor:var(--l6)">
+        <div class="level-tag">LEVEL 6 — EXPERT</div>
+        <h1>Akuntansi Tingkat Lanjut</h1>
+        <p>Materi untuk mahasiswa akuntansi tingkat atas dan profesional yang ingin menguasai standar dan teknik akuntansi internasional.</p>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">19</div>
+        <h2 class="topic-title">Akuntansi Akrual Lanjutan</h2>
+        <div class="topic-content">
+          <p>Di level ini, basis akrual menjadi jauh lebih kompleks dengan konsep-konsep seperti pengakuan pendapatan, matching principle, dan deferred items.</p>
+          <div class="concept-row">
+            <div class="concept-card">
+              <div class="cc-title">Deferred Revenue</div>
+              <div class="cc-desc">Uang sudah diterima, jasa/produk belum diserahkan. Dicatat sebagai kewajiban, diakui sebagai pendapatan bertahap.</div>
+            </div>
+            <div class="concept-card">
+              <div class="cc-title">Accrued Liabilities</div>
+              <div class="cc-desc">Beban sudah terjadi, belum dibayar. Contoh: gaji bulan Desember dibayar Januari.</div>
+            </div>
+            <div class="concept-card">
+              <div class="cc-title">Revenue Recognition</div>
+              <div class="cc-desc">IFRS 15 mengatur kapan pendapatan boleh diakui — saat kewajiban kinerja kepada pelanggan terpenuhi.</div>
+            </div>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Akuntansi Akrual Lanjutan</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/q_OmX_nAHdI" title="Akrual Lanjutan" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">20</div>
+        <h2 class="topic-title">Penyusutan & Amortisasi Lanjutan</h2>
+        <div class="topic-content">
+          <p>Aset jangka panjang memiliki masa manfaat terbatas. Penyusutan adalah alokasi biaya perolehan aset selama masa manfaatnya.</p>
+          <div class="mini-table">
+            <div class="mini-row header-row"><span>Metode</span><span>Rumus</span><span>Karakteristik</span></div>
+            <div class="mini-row"><span><strong>Garis Lurus (SL)</strong></span><span>(Harga Perolehan - Nilai Sisa) / Umur Ekonomis</span><span>Beban sama setiap tahun</span></div>
+            <div class="mini-row"><span><strong>Saldo Menurun (DB)</strong></span><span>% × Nilai Buku Awal Tahun</span><span>Beban lebih besar di awal</span></div>
+            <div class="mini-row"><span><strong>Unit Produksi (UP)</strong></span><span>(HP - NS) / Total Unit × Unit Diproduksi</span><span>Beban sesuai penggunaan</span></div>
+          </div>
+          <div class="concept-box">
+            <div class="concept-title">📊 Contoh Perbandingan Metode</div>
+            <p>Mesin dibeli Rp 100 juta, nilai sisa Rp 10 juta, umur 5 tahun:</p>
+            <p>• Garis Lurus: Rp 18 juta/tahun (sama setiap tahun)<br/>
+               • Saldo Menurun 40%: Tahun 1 = Rp 40 juta, Tahun 2 = Rp 24 juta, dst.<br/>
+               • Unit Produksi: tergantung kapasitas yang digunakan tiap tahun</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">21</div>
+        <h2 class="topic-title">IFRS vs GAAP</h2>
+        <div class="topic-content">
+          <p>Dua standar akuntansi utama yang digunakan di dunia: <strong>IFRS</strong> (internasional) dan <strong>US GAAP</strong> (Amerika Serikat). Indonesia mengadopsi IFRS melalui PSAK.</p>
+          <div class="compare-table">
+            <div class="ct-header"><span>Aspek</span><span>IFRS</span><span>US GAAP</span></div>
+            <div class="ct-row"><span>Pendekatan</span><span>Berbasis prinsip (principles-based)</span><span>Berbasis aturan (rules-based)</span></div>
+            <div class="ct-row"><span>Persediaan</span><span>FIFO atau rata-rata tertimbang</span><span>FIFO, LIFO, atau rata-rata</span></div>
+            <div class="ct-row"><span>Aset Tidak Berwujud</span><span>Dapat direvaluasi jika ada pasar aktif</span><span>Cost model saja</span></div>
+            <div class="ct-row"><span>Pengakuan Pendapatan</span><span>IFRS 15 (5 tahap)</span><span>ASC 606 (serupa IFRS 15)</span></div>
+            <div class="ct-row"><span>Sewa</span><span>IFRS 16 (hampir semua sewa dicapital)</span><span>ASC 842 (serupa)</span></div>
+            <div class="ct-row"><span>Penggunaan</span><span>140+ negara termasuk Indonesia</span><span>Terutama AS dan perusahaan listed di AS</span></div>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: IFRS vs GAAP</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/Zd8gZhzPNxM" title="IFRS vs GAAP" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">22</div>
+        <h2 class="topic-title">Studi Kasus: Perusahaan Nyata</h2>
+        <div class="topic-content">
+          <p>Membaca laporan keuangan perusahaan nyata adalah cara terbaik untuk memvalidasi pemahaman Anda.</p>
+          <div class="case-study-box">
+            <div class="cs-title">📋 Cara Membaca Laporan Keuangan PT Tbk</div>
+            <ol class="styled-list-ol">
+              <li><strong>Unduh laporan keuangan</strong> dari website IDX (Bursa Efek Indonesia) atau website perusahaan</li>
+              <li><strong>Mulai dari Neraca</strong> — lihat komposisi aset, kewajiban, dan ekuitas</li>
+              <li><strong>Baca Laba Rugi</strong> — analisis tren pendapatan dan margin laba</li>
+              <li><strong>Periksa Arus Kas</strong> — pastikan arus kas operasi positif dan konsisten</li>
+              <li><strong>Baca Catatan atas Laporan Keuangan</strong> — di sinilah "cerita" sesungguhnya berada</li>
+              <li><strong>Hitung rasio keuangan</strong> utama dan bandingkan dengan industri</li>
+            </ol>
+          </div>
+          <div class="key-point">
+            <span class="key-icon">🎓</span>
+            <span>Selamat! Anda telah menyelesaikan semua level materi. Uji pemahaman Anda dengan mengerjakan Quiz di setiap level.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-nav-row">
+        <button class="btn-ghost" onclick="navigateTo('level5')">← Level 5</button>
+        <button class="btn-primary" onclick="navigateTo('quiz')">Mulai Quiz →</button>
+      </div>
+    </section>
+
+    <!-- ===== LEVEL 7 ===== -->
+    <section class="page" id="page-level7">
+      <div class="level-header" style="--lcolor:var(--l7)">
+        <div class="level-tag">LEVEL 7</div>
+        <h1>Pengantar Akuntansi Sektor Publik</h1>
+        <p>Perbedaan akuntansi publik vs swasta, entitas pemerintah, prinsip-prinsip dasar.</p>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">23</div>
+        <h2 class="topic-title">Perbedaan Akuntansi Publik vs Swasta</h2>
+        <div class="topic-content">
+          <p>Akuntansi sektor publik berbeda dari akuntansi swasta karena tujuannya bukan mencari laba, melainkan melayani masyarakat dan mempertanggungjawabkan penggunaan dana publik.</p>
+          <div class="concept-box">
+            <div class="concept-title">🏛️ Karakteristik Akuntansi Publik</div>
+            <ul class="styled-list">
+              <li><strong>Tujuan:</strong> Melayani masyarakat, bukan mencari laba</li>
+              <li><strong>Sumber Dana:</strong> Pajak, retribusi, hibah, bukan modal pemilik</li>
+              <li><strong>Pelaporan:</strong> Kepada masyarakat luas, bukan hanya pemilik</li>
+              <li><strong>Standar:</strong> SAP (Standar Akuntansi Pemerintah)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="video-section">
+          <div class="video-label">▶ Video: Pengantar Akuntansi Sektor Publik</div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/example1" title="Akuntansi Publik" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">24</div>
+        <h2 class="topic-title">Entitas Pemerintah</h2>
+        <div class="topic-content">
+          <p>Entitas pemerintah meliputi pemerintah pusat, daerah, dan badan usaha milik negara/daerah.</p>
+          <div class="mini-table">
+            <div class="mini-row header-row"><span>Jenis Entitas</span><span>Contoh</span></div>
+            <div class="mini-row"><span>Pemerintah Pusat</span><span>Kementerian, Lembaga Pemerintah Non-Kementerian</span></div>
+            <div class="mini-row"><span>Pemerintah Daerah</span><span>Provinsi, Kabupaten/Kota</span></div>
+            <div class="mini-row"><span>BUMN/BUMD</span><span>PT PLN, PDAM</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">25</div>
+        <h2 class="topic-title">Prinsip-Prinsip Dasar Akuntansi Publik</h2>
+        <div class="topic-content">
+          <p>Prinsip-prinsip yang mendasari akuntansi sektor publik.</p>
+          <ul class="styled-list">
+            <li><strong>Akuntabilitas:</strong> Pertanggungjawaban atas penggunaan dana publik</li>
+            <li><strong>Transparansi:</strong> Informasi keuangan terbuka untuk publik</li>
+            <li><strong>Nilai Wajar:</strong> Pengukuran aset dan kewajiban berdasarkan nilai pasar</li>
+            <li><strong>Konsistensi:</strong> Penggunaan metode yang sama dari periode ke periode</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="level-nav-row">
+        <button class="btn-ghost" onclick="navigateTo('module2')">← Modul 2</button>
+        <button class="btn-primary" onclick="navigateTo('level8')">Level 8: Pengelolaan Keuangan Publik →</button>
+      </div>
+    </section>
+
+    <!-- ===== LEVEL 8 ===== -->
+    <section class="page" id="page-level8">
+      <div class="level-header" style="--lcolor:var(--l8)">
+        <div class="level-tag">LEVEL 8</div>
+        <h1>Pengelolaan Keuangan Publik</h1>
+        <p>Anggaran, pengadaan, pengendalian internal, pelaporan keuangan publik.</p>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">26</div>
+        <h2 class="topic-title">Sistem Anggaran</h2>
+        <div class="topic-content">
+          <p>Anggaran adalah rencana keuangan yang disusun secara sistematis untuk periode tertentu.</p>
+          <div class="concept-box">
+            <div class="concept-title">📊 Siklus Anggaran</div>
+            <ol class="styled-list-ol">
+              <li>Perencanaan anggaran</li>
+              <li>Persetujuan anggaran</li>
+              <li>Pelaksanaan anggaran</li>
+              <li>Pelaporan dan pertanggungjawaban</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">27</div>
+        <h2 class="topic-title">Pengadaan Barang/Jasa</h2>
+        <div class="topic-content">
+          <p>Proses pengadaan harus dilakukan secara transparan dan akuntabel.</p>
+          <ul class="styled-list">
+            <li><strong>Prinsip-prinsip:</strong> Transparan, adil, bebas KKN, efektif dan efisien</li>
+            <li><strong>Metode:</strong> Lelang, penunjukan langsung, pengadaan langsung</li>
+            <li><strong>Dokumen:</strong> RUP, HPS, kontrak</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">28</div>
+        <h2 class="topic-title">Pengendalian Internal</h2>
+        <div class="topic-content">
+          <p>Sistem pengendalian internal untuk mencegah penyimpangan dan memastikan akurasi pelaporan.</p>
+          <div class="concept-box">
+            <div class="concept-title">🔒 Komponen Pengendalian Internal</div>
+            <ul class="styled-list">
+              <li><strong>Lingkungan Pengendalian:</strong> Budaya organisasi yang mendukung integritas</li>
+              <li><strong>Penilaian Risiko:</strong> Identifikasi dan analisis risiko</li>
+              <li><strong>Aktivitas Pengendalian:</strong> Kebijakan dan prosedur</li>
+              <li><strong>Informasi dan Komunikasi:</strong> Aliran informasi yang efektif</li>
+              <li><strong>Pemantauan:</strong> Evaluasi berkelanjutan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-nav-row">
+        <button class="btn-ghost" onclick="navigateTo('level7')">← Level 7</button>
+        <button class="btn-primary" onclick="navigateTo('level9')">Level 9: Audit & Etika Publik →</button>
+      </div>
+    </section>
+
+    <!-- ===== LEVEL 9 ===== -->
+    <section class="page" id="page-level9">
+      <div class="level-header" style="--lcolor:var(--l9)">
+        <div class="level-tag">LEVEL 9</div>
+        <h1>Audit & Etika Publik</h1>
+        <p>Audit keuangan publik, etika pegawai negeri, transparansi dan akuntabilitas.</p>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">29</div>
+        <h2 class="topic-title">Audit Keuangan Publik</h2>
+        <div class="topic-content">
+          <p>Audit adalah pemeriksaan sistematis atas laporan keuangan untuk memberikan opini.</p>
+          <div class="mini-table">
+            <div class="mini-row header-row"><span>Jenis Audit</span><span>Tujuan</span></div>
+            <div class="mini-row"><span>Audit Keuangan</span><span>Menyatakan opini tentang kewajaran laporan keuangan</span></div>
+            <div class="mini-row"><span>Audit Kinerja</span><span>Mengevaluasi efisiensi, efektivitas, dan ekonomi</span></div>
+            <div class="mini-row"><span>Audit Kepatuhan</span><span>Memastikan kepatuhan terhadap peraturan</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">30</div>
+        <h2 class="topic-title">Etika Pegawai Negeri</h2>
+        <div class="topic-content">
+          <p>Prinsip-prinsip etika yang harus dipegang oleh pegawai negeri dalam pengelolaan keuangan publik.</p>
+          <ul class="styled-list">
+            <li><strong>Integritas:</strong> Bertindak jujur dan konsisten</li>
+            <li><strong>Objektivitas:</strong> Tidak bias dalam pengambilan keputusan</li>
+            <li><strong>Kompetensi:</strong> Memiliki pengetahuan dan keterampilan yang memadai</li>
+            <li><strong>Profesionalisme:</strong> Menjaga martabat profesi</li>
+            <li><strong>Rahasia:</strong> Menjaga kerahasiaan informasi</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-number">31</div>
+        <h2 class="topic-title">Transparansi dan Akuntabilitas</h2>
+        <div class="topic-content">
+          <p>Prinsip-prinsip dasar good governance dalam pengelolaan keuangan publik.</p>
+          <div class="concept-box">
+            <div class="concept-title">🌐 Transparansi Publik</div>
+            <ul class="styled-list">
+              <li>Publikasi laporan keuangan secara terbuka</li>
+              <li>Akses informasi publik melalui website</li>
+              <li>Pelaporan rutin kepada DPR/DPRD</li>
+              <li>Partisipasi masyarakat dalam pengawasan</li>
+            </ul>
+          </div>
+          <div class="summary-box">
+            <div class="summary-title">📌 Ringkasan Modul 2</div>
+            <ul>
+              <li>Akuntansi publik fokus pada akuntabilitas dan transparansi</li>
+              <li>Anggaran sebagai dasar pengelolaan keuangan</li>
+              <li>Pengendalian internal untuk mencegah penyimpangan</li>
+              <li>Audit sebagai alat pengawasan eksternal</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-nav-row">
+        <button class="btn-ghost" onclick="navigateTo('level8')">← Level 8</button>
+        <button class="btn-primary" onclick="navigateTo('quiz-public')">Mulai Quiz Modul Publik →</button>
+      </div>
+    </section>
+
+    <!-- ===== QUIZ PAGE ===== -->
+    <section class="page" id="page-quiz">
+      <div class="page-header">
+        <h1>Quiz & Ujian Modul Dasar</h1>
+        <p>Uji pemahaman Anda di setiap level. Minimum nilai 70 untuk lanjut ke level berikutnya.</p>
+      </div>
+
+      <!-- Quiz Selection -->
+      <div id="quizSelection">
+        <div class="quiz-level-grid">
+          <div class="ql-card" onclick="startQuiz(0)">
+            <div class="ql-badge" style="background:var(--l0)">Level 0</div>
+            <h3>Pra-Akuntansi</h3>
+            <p>10 Soal · Bisnis, Transaksi, Bukti</p>
+            <div class="ql-score" id="score-l0">Belum dikerjakan</div>
+          </div>
+          <div class="ql-card" onclick="startQuiz(1)">
+            <div class="ql-badge" style="background:var(--l1)">Level 1</div>
+            <h3>Konsep Dasar</h3>
+            <p>10 Soal · Prinsip, Persamaan, Klasifikasi</p>
+            <div class="ql-score" id="score-l1">Belum dikerjakan</div>
+          </div>
+          <div class="ql-card" onclick="startQuiz(2)">
+            <div class="ql-badge" style="background:var(--l2)">Level 2</div>
+            <h3>Operasional</h3>
+            <p>10 Soal · Debit, Kredit, Jurnal</p>
+            <div class="ql-score" id="score-l2">Belum dikerjakan</div>
+          </div>
+          <div class="ql-card" onclick="startQuiz(3)">
+            <div class="ql-badge" style="background:var(--l3)">Level 3</div>
+            <h3>Siklus Akuntansi</h3>
+            <p>10 Soal · Neraca Saldo, Penyesuaian</p>
+            <div class="ql-score" id="score-l3">Belum dikerjakan</div>
+          </div>
+          <div class="ql-card" onclick="startQuiz(4)">
+            <div class="ql-badge" style="background:var(--l4)">Level 4</div>
+            <h3>Laporan Keuangan</h3>
+            <p>10 Soal · 4 Laporan Utama</p>
+            <div class="ql-score" id="score-l4">Belum dikerjakan</div>
+          </div>
+          <div class="ql-card" onclick="startQuiz(5)">
+            <div class="ql-badge" style="background:var(--l5)">Level 5</div>
+            <h3>Analisis Keuangan</h3>
+            <p>10 Soal · Rasio & Analisis</p>
+            <div class="ql-score" id="score-l5">Belum dikerjakan</div>
+          </div>
+          <div class="ql-card" onclick="startQuiz(6)">
+            <div class="ql-badge" style="background:var(--l6)">Level 6</div>
+            <h3>Expert Level</h3>
+            <p>10 Soal · IFRS, Penyusutan, Lanjutan</p>
+            <div class="ql-score" id="score-l6">Belum dikerjakan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Quiz -->
+      <div id="quizActive" class="hidden">
+        <div class="quiz-container">
+          <div class="quiz-header-row">
+            <div class="quiz-level-tag" id="quizLevelTag">Level 0</div>
+            <div class="quiz-progress-text" id="quizProgressText">Soal 1 dari 10</div>
+            <button class="btn-ghost" onclick="exitQuiz()">Keluar</button>
+          </div>
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgressFill" style="width:10%"></div>
+          </div>
+          <div class="quiz-question-box">
+            <div class="qn-number" id="qnNumber">01</div>
+            <div class="qn-text" id="qnText"></div>
+          </div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div class="quiz-nav-row">
+            <div></div>
+            <button class="btn-primary hidden" id="quizNextBtn" onclick="nextQuestion()">Soal Berikutnya →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Result -->
+      <div id="quizResult" class="hidden">
+        <div class="result-container">
+          <div class="result-icon" id="resultIcon">🏆</div>
+          <div class="result-score" id="resultScore">8/10</div>
+          <div class="result-pct" id="resultPct">80%</div>
+          <div class="result-msg" id="resultMsg">Lulus! Kerja bagus.</div>
+          <div class="result-detail" id="resultDetail"></div>
+          <div class="result-actions">
+            <button class="btn-ghost" onclick="retakeQuiz()">Ulangi Quiz</button>
+            <button class="btn-primary" onclick="backToQuizMenu()">Kembali ke Menu Quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== QUIZ PUBLIC PAGE ===== -->
+    <section class="page" id="page-quiz-public">
+      <div class="page-header">
+        <h1>Quiz Modul Akuntansi Sektor Publik</h1>
+        <p>Uji pemahaman Anda tentang akuntansi sektor publik.</p>
+      </div>
+
+      <!-- Quiz Selection -->
+      <div id="quizPublicSelection">
+        <div class="quiz-level-grid">
+          <div class="ql-card" onclick="startQuiz(7)">
+            <div class="ql-badge" style="background:var(--l7)">Level 7</div>
+            <h3>Pengantar Akuntansi Publik</h3>
+            <p>10 Soal · Perbedaan Publik vs Swasta</p>
+            <div class="ql-score" id="score-l7">Belum dikerjakan</div>
+          </div>
+          <div class="ql-card" onclick="startQuiz(8)">
+            <div class="ql-badge" style="background:var(--l8)">Level 8</div>
+            <h3>Pengelolaan Keuangan Publik</h3>
+            <p>10 Soal · Anggaran, Pengadaan, Pengendalian</p>
+            <div class="ql-score" id="score-l8">Belum dikerjakan</div>
+          </div>
+          <div class="ql-card" onclick="startQuiz(9)">
+            <div class="ql-badge" style="background:var(--l9)">Level 9</div>
+            <h3>Audit & Etika Publik</h3>
+            <p>10 Soal · Audit, Etika, Transparansi</p>
+            <div class="ql-score" id="score-l9">Belum dikerjakan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Active (reuse from main quiz) -->
+      <div id="quizActive" class="hidden">
+        <div class="quiz-container">
+          <div class="quiz-header-row">
+            <div class="quiz-level-tag" id="quizLevelTag">Level 7</div>
+            <div class="quiz-progress-text" id="quizProgressText">Soal 1 dari 10</div>
+            <button class="btn-ghost" onclick="exitQuiz()">Keluar</button>
+          </div>
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgressFill" style="width:10%"></div>
+          </div>
+          <div class="quiz-question-box">
+            <div class="qn-number" id="qnNumber">01</div>
+            <div class="qn-text" id="qnText"></div>
+          </div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div class="quiz-nav-row">
+            <div></div>
+            <button class="btn-primary hidden" id="quizNextBtn" onclick="nextQuestion()">Soal Berikutnya →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Result (reuse from main quiz) -->
+      <div id="quizResult" class="hidden">
+        <div class="result-container">
+          <div class="result-icon" id="resultIcon">🏆</div>
+          <div class="result-score" id="resultScore">8/10</div>
+          <div class="result-pct" id="resultPct">80%</div>
+          <div class="result-msg" id="resultMsg">Lulus! Kerja bagus.</div>
+          <div class="result-detail" id="resultDetail"></div>
+          <div class="result-actions">
+            <button class="btn-ghost" onclick="retakeQuiz()">Ulangi Quiz</button>
+            <button class="btn-primary" onclick="backToQuizMenu()">Kembali ke Menu Quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROGRESS PAGE ===== -->
+    <section class="page" id="page-progress">
+      <div class="page-header">
+        <h1>Progres Belajar Saya</h1>
+        <p>Pantau perkembangan belajar Anda dari level ke level.</p>
+      </div>
+      <div class="progress-overview">
+        <div class="po-card">
+          <div class="po-num" id="poXp">0</div>
+          <div class="po-lbl">Total XP</div>
+        </div>
+        <div class="po-card">
+          <div class="po-num" id="poCompleted">0/7</div>
+          <div class="po-lbl">Level Selesai</div>
+        </div>
+        <div class="po-card">
+          <div class="po-num" id="poBestScore">-</div>
+          <div class="po-lbl">Skor Terbaik</div>
+        </div>
+      </div>
+      <div id="progressLevels" class="progress-levels-grid"></div>
+    </section>
+
+  </div><!-- end page-container -->
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
